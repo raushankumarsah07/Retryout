@@ -10,8 +10,9 @@ import { toClientResult } from '../services/judge/evaluate.js';
 import { runTests } from '../services/judge/runner.js';
 import { recordSubmission, serializeProgress, serializeSubmission } from '../services/submissions.js';
 import { LANGUAGE_IDS } from '../utils/constants.js';
-import { HttpError, badRequest, notFound } from '../utils/httpError.js';
+import { badRequest, notFound } from '../utils/httpError.js';
 import { serializeUser } from '../utils/serializers.js';
+import { withUserLock } from '../utils/userLock.js';
 
 export const MAX_CODE_LENGTH = 65536;
 const CUSTOM_INPUT_LIMITS = { maxLength: 2000, maxString: 2000, maxCells: 20000 };
@@ -50,18 +51,6 @@ export const listSubmissionsSchema = z.object({
 export const submissionIdSchema = z.object({
   id: z.string().refine((v) => mongoose.isValidObjectId(v), 'Invalid submission id.'),
 });
-
-// One judge call at a time per user: stops double clicks and keeps the free judge quota safe.
-const inFlight = new Set();
-async function withUserLock(key, message, fn) {
-  if (inFlight.has(key)) throw new HttpError(429, message);
-  inFlight.add(key);
-  try {
-    return await fn();
-  } finally {
-    inFlight.delete(key);
-  }
-}
 
 async function loadProblem(slug, user) {
   const problem = await Problem.findOne({ slug, type: 'dsa' }).lean();

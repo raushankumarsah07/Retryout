@@ -40,6 +40,20 @@ export const submitLimiter = limiter({
   message: 'Too many submissions in a minute. Review your code, then retry.',
 });
 
+export const answerLimiter = limiter({
+  windowMs: 60 * 1000,
+  limit: env.isTest ? 10000 : 60,
+  byUser: true,
+  message: 'That is a lot of answers in a minute! Slow down and read the next one carefully.',
+});
+
+export const testLimiter = limiter({
+  windowMs: 60 * 1000,
+  limit: env.isTest ? 10000 : 10,
+  byUser: true,
+  message: 'Too many test actions in a minute. Wait a few seconds and retry.',
+});
+
 export const chatLimiter = limiter({
   windowMs: 10 * 60 * 1000,
   limit: env.RATE_LIMIT_CHAT_PER_10_MIN,

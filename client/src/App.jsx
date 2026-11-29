@@ -14,6 +14,9 @@ const Signup = lazy(() => import('./pages/auth/Signup.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Practice = lazy(() => import('./pages/Practice.jsx'));
 const ProblemPage = lazy(() => import('./pages/ProblemPage.jsx'));
+const Aptitude = lazy(() => import('./pages/Aptitude.jsx'));
+const AptitudePractice = lazy(() => import('./pages/AptitudePractice.jsx'));
+const AptitudeTest = lazy(() => import('./pages/AptitudeTest.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const router = createBrowserRouter([
@@ -48,6 +51,16 @@ const router = createBrowserRouter([
       },
       { path: 'practice', element: <Practice /> },
       { path: 'problems/:slug', element: <ProblemPage /> },
+      { path: 'aptitude', element: <Aptitude /> },
+      { path: 'aptitude/practice', element: <AptitudePractice /> },
+      {
+        path: 'aptitude/test/:id',
+        element: (
+          <RequireAuth>
+            <AptitudeTest />
+          </RequireAuth>
+        ),
+      },
       { path: '*', element: <NotFound /> },
     ],
   },

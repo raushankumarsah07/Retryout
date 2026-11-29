@@ -63,7 +63,7 @@ export const XP_RULES = {
   effortPerFail: 1,
   effortCapPerProblem: 5,
   aptitudeCorrect: { Easy: 3, Medium: 5, Hard: 8 },
-  aptitudeComeback: 2,
+  aptitudeComeback: 4, // per missed try before a due retry, max 3 counted
   dailyChallenge: 15,
   testCompleted: 10,
   story: 5,
@@ -73,7 +73,7 @@ export const RESILIENCE_RULES = {
   perFailedAttempt: 10,
   maxCountedFails: 5,
   difficultyMultiplier: { Easy: 1, Medium: 1.5, Hard: 2 },
-  aptitudeComeback: 5,
+  aptitudeComeback: 5, // per missed try (max 3), times the difficulty multiplier
 };
 
 // Spaced retries: 1 day, then 3 days, then 7 days.

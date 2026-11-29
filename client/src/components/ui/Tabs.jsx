@@ -47,7 +47,7 @@ export function Tabs({ tabs, value, onChange, className, size = 'md', ariaLabel 
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
               'relative shrink-0 rounded-lg font-medium transition-colors',
-              size === 'sm' ? 'px-2.5 py-1.5 text-[13px]' : 'px-3.5 py-2 text-sm',
+              size === 'sm' ? 'px-2 py-1.5 text-[13px] sm:px-2.5' : 'px-3.5 py-2 text-sm',
               fullWidth && 'flex-1',
               active ? 'text-fg' : 'text-muted hover:text-fg',
             )}

@@ -1,3 +1,4 @@
+import aptitudeRoutes from './aptitude.routes.js';
 import authRoutes from './auth.routes.js';
 import metaRoutes from './meta.routes.js';
 import problemRoutes from './problem.routes.js';
@@ -12,4 +13,5 @@ export function mountRoutes(app) {
   app.use('/api/users', userRoutes);
   app.use('/api/problems', problemRoutes);
   app.use('/api/submissions', submissionRoutes);
+  app.use('/api/aptitude', aptitudeRoutes);
 }

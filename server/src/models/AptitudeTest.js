@@ -22,7 +22,8 @@ const aptitudeTestSchema = new Schema(
     startedAt: { type: Date, default: Date.now },
     endsAt: { type: Date, required: true },
     submittedAt: { type: Date, default: null },
-    status: { type: String, enum: ['in_progress', 'submitted'], default: 'in_progress' },
+    // abandoned: replaced by a newer test before it was submitted.
+    status: { type: String, enum: ['in_progress', 'submitted', 'abandoned'], default: 'in_progress' },
     answers: { type: [testAnswerSchema], default: [] },
     correctCount: { type: Number, default: 0 },
     score: { type: Number, default: 0 }, // percentage 0-100

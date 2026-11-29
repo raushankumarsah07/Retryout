@@ -153,9 +153,17 @@ export function startRewards(user, now = new Date()) {
     },
     summary() {
       const level = levelInfo(user.xp || 0);
+      // Merge repeated lines (a timed test can solve several questions at once).
+      const merged = new Map();
+      for (const { label, xp } of state.breakdown) {
+        const row = merged.get(label) || { label, xp: 0, count: 0 };
+        row.xp += xp;
+        row.count += 1;
+        merged.set(label, row);
+      }
       return {
         xpGained: state.xp,
-        breakdown: state.breakdown,
+        breakdown: [...merged.values()].map(({ label, xp, count }) => ({ label: count > 1 ? `${label} ×${count}` : label, xp })),
         resilienceGained: state.resilience,
         resilienceScore: user.resilienceScore || 0,
         comeback: state.comeback,
