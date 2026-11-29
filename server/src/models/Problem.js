@@ -4,6 +4,7 @@ import { DIFFICULTIES } from '../utils/constants.js';
 const { Schema } = mongoose;
 
 const PARAM_TYPES = ['int', 'long', 'bool', 'string', 'int[]', 'string[]', 'int[][]', 'ListNode', 'TreeNode'];
+const COMPARE_MODES = ['exact', 'unordered', 'unordered-deep'];
 
 const testCaseSchema = new Schema(
   {
@@ -47,6 +48,8 @@ const problemSchema = new Schema(
       ],
       returnType: { type: String, enum: PARAM_TYPES, required: true },
     },
+    // How program output is compared with the expected output.
+    compareMode: { type: String, enum: COMPARE_MODES, default: 'exact' },
     starterCode: { type: Map, of: String, default: {} },
     hints: { type: [String], default: [] },
     solution: { type: String, default: '' }, // markdown editorial
@@ -66,5 +69,5 @@ const problemSchema = new Schema(
 problemSchema.index({ title: 'text' });
 problemSchema.index({ order: 1 });
 
-export { PARAM_TYPES };
+export { PARAM_TYPES, COMPARE_MODES };
 export const Problem = mongoose.models.Problem || mongoose.model('Problem', problemSchema);
