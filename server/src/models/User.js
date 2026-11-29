@@ -55,6 +55,7 @@ const userSchema = new Schema(
       failedSubmissions: { type: Number, default: 0 },
       comebacks: { type: Number, default: 0 },
       problemsFailed: { type: Number, default: 0 },
+      retriedProblems: { type: Number, default: 0 },
       aptitudeAttempts: { type: Number, default: 0 },
       aptitudeCorrect: { type: Number, default: 0 },
       aptitudeComebacks: { type: Number, default: 0 },

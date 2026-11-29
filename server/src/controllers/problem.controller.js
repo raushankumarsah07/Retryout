@@ -5,6 +5,7 @@ import { Problem } from '../models/Problem.js';
 import { ProblemProgress } from '../models/ProblemProgress.js';
 import { getDailyProblem } from '../services/daily.js';
 import { idsByStatus, loadProblemStates } from '../services/progress.js';
+import { serializeProgress } from '../services/submissions.js';
 import { COMPANIES, DIFFICULTIES, DSA_TOPICS, XP_RULES } from '../utils/constants.js';
 import { msUntilNextDay } from '../utils/dates.js';
 import { notFound } from '../utils/httpError.js';
@@ -207,7 +208,6 @@ export async function getProblem(req, res) {
 
   let progress = null;
   let drafts = [];
-  let retryItem = null;
   if (req.user) {
     [progress, drafts] = await Promise.all([
       ProblemProgress.findOneAndUpdate(
@@ -217,7 +217,6 @@ export async function getProblem(req, res) {
       ),
       Draft.find({ userId: req.user._id, problemId: problem._id }).select('language code updatedAt').sort({ updatedAt: -1 }).lean(),
     ]);
-    retryItem = req.user.retryQueue.find((i) => i.kind === 'dsa' && String(i.problemId) === String(problem._id)) || null;
   }
 
   const attempts = progress?.attempts || 0;
@@ -230,11 +229,6 @@ export async function getProblem(req, res) {
     getDailyProblem(),
   ]);
   const testCases = problem.testCases || [];
-
-  let status = 'todo';
-  if (solved) status = 'solved';
-  else if (retryItem) status = 'needs-retry';
-  else if (attempts > 0 || progress?.runs > 0) status = 'attempted';
 
   res.json({
     problem: {
@@ -266,20 +260,7 @@ export async function getProblem(req, res) {
       prev: prev ? { slug: prev.slug, title: prev.title } : null,
       next: next ? { slug: next.slug, title: next.title } : null,
     },
-    progress: req.user
-      ? {
-          status,
-          attempts,
-          failedAttempts: progress?.failedAttempts || 0,
-          solved,
-          solvedAt: progress?.solvedAt || null,
-          lastVerdict: progress?.lastVerdict || null,
-          firstOpenedAt: progress?.firstOpenedAt || null,
-          retry: retryItem
-            ? { nextRetryDate: retryItem.nextRetryDate, stage: retryItem.stage, failCount: retryItem.failCount }
-            : null,
-        }
-      : null,
+    progress: req.user ? serializeProgress(progress, req.user) : null,
     drafts: Object.fromEntries(drafts.map((d) => [d.language, d.code])),
     lastLanguage: drafts[0]?.language || null,
   });

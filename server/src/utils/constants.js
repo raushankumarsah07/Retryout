@@ -93,18 +93,18 @@ export const LEVELS = [
 ];
 
 export const BADGES = [
-  { id: 'first-solve', name: 'First Solve', description: 'Got your very first Accepted.', xp: 10, tier: 'bronze' },
+  { id: 'first-solve', name: 'First Solve', description: 'Cracked your very first problem.', xp: 10, tier: 'bronze' },
   { id: 'streak-7', name: '7-Day Streak', description: 'Practised 7 days in a row.', xp: 30, tier: 'silver' },
   { id: 'fifty-problems', name: '50 Problems', description: 'Solved 50 problems (coding + aptitude).', xp: 50, tier: 'gold' },
   {
     id: 'speed-demon',
     name: 'Speed Demon',
-    description: 'Accepted within 5 minutes of opening a problem, or aced a timed test with half the time left.',
+    description: 'Accepted within 5 minutes of opening a problem, or scored 80%+ in a timed test with half the time left.',
     xp: 20,
     tier: 'silver',
   },
   { id: 'comeback-kid', name: 'Comeback Kid', description: 'Solved a problem after 3+ failed attempts.', xp: 25, tier: 'silver', retry: true },
-  { id: 'never-give-up', name: 'Never Give Up', description: 'Retried 10 different problems after failing them.', xp: 40, tier: 'gold', retry: true },
+  { id: 'never-give-up', name: 'Never Give Up', description: 'Came back to 10 different problems after failing them.', xp: 40, tier: 'gold', retry: true },
   { id: 'phoenix', name: 'Phoenix', description: 'Solved a Hard problem after 5+ failures.', xp: 60, tier: 'legendary', retry: true },
   { id: 'storyteller', name: 'Storyteller', description: 'Shared your first Retry Story with the community.', xp: 10, tier: 'bronze' },
   { id: 'quant-ace', name: 'Quant Ace', description: 'Scored 100% in a timed aptitude test.', xp: 30, tier: 'gold' },
