@@ -29,6 +29,7 @@ router.get('/', (req, res) => {
       googleClientId: env.GOOGLE_CLIENT_ID || null,
       ai: { provider: ai?.name || 'offline', live: Boolean(ai?.live) },
       judge: { provider: judge?.name || 'none' },
+      demo: env.showDemoLogin ? { email: env.DEMO_EMAIL, password: env.DEMO_PASSWORD } : null,
     },
   });
 });

@@ -53,7 +53,10 @@ const schema = z.object({
   ADMIN_NAME: z.string().default('Retryout Admin'),
   ADMIN_EMAIL: z.string().email().default('admin@retryout.dev'),
   ADMIN_PASSWORD: z.string().min(8).default('Admin@12345'),
+  DEMO_EMAIL: z.string().email().default('demo@retryout.dev'),
   DEMO_PASSWORD: z.string().min(8).default('Demo@12345'),
+  // Show a "Use demo account" button on the login page (auto = only outside production).
+  SHOW_DEMO_LOGIN: z.enum(['auto', 'true', 'false']).default('auto'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -77,4 +80,5 @@ export const env = {
   cookieSecure:
     raw.COOKIE_SECURE === 'auto' ? isProd || raw.COOKIE_SAMESITE === 'none' : raw.COOKIE_SECURE === 'true',
   trustProxy: raw.TRUST_PROXY ?? (isProd ? 1 : 0),
+  showDemoLogin: raw.SHOW_DEMO_LOGIN === 'auto' ? !isProd : raw.SHOW_DEMO_LOGIN === 'true',
 };

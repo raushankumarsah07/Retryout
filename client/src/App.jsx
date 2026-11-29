@@ -1,0 +1,64 @@
+import { lazy } from 'react';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { AppLayout } from './components/layout/AppLayout.jsx';
+import { GuestOnly, RequireAuth } from './components/layout/RequireAuth.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { MetaProvider } from './context/MetaContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import { UIProvider } from './context/UIContext.jsx';
+import RouteError from './pages/RouteError.jsx';
+
+const Landing = lazy(() => import('./pages/Landing.jsx'));
+const Login = lazy(() => import('./pages/auth/Login.jsx'));
+const Signup = lazy(() => import('./pages/auth/Signup.jsx'));
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    errorElement: <RouteError />,
+    children: [
+      { index: true, element: <Landing /> },
+      {
+        path: 'login',
+        element: (
+          <GuestOnly>
+            <Login />
+          </GuestOnly>
+        ),
+      },
+      {
+        path: 'signup',
+        element: (
+          <GuestOnly>
+            <Signup />
+          </GuestOnly>
+        ),
+      },
+      {
+        path: 'dashboard',
+        element: (
+          <RequireAuth>
+            <Dashboard />
+          </RequireAuth>
+        ),
+      },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <MetaProvider>
+        <AuthProvider>
+          <UIProvider>
+            <RouterProvider router={router} />
+          </UIProvider>
+        </AuthProvider>
+      </MetaProvider>
+    </ThemeProvider>
+  );
+}

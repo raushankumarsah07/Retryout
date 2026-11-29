@@ -42,7 +42,7 @@ export function LoadingDots({ className }) {
         <span
           key={i}
           className="h-1.5 w-1.5 rounded-full bg-current"
-          style={{ animation: `float 0.9s ${i * 0.15}s ease-in-out infinite`, '--float-rotate': '0deg' }}
+          style={{ animation: `dot-bounce 1s ${i * 0.15}s ease-in-out infinite` }}
         />
       ))}
     </span>
