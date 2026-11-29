@@ -8,7 +8,8 @@ const progressSchema = new Schema(
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     problemId: { type: Schema.Types.ObjectId, ref: 'Problem', required: true },
     firstOpenedAt: { type: Date, default: Date.now },
-    attempts: { type: Number, default: 0 },
+    attempts: { type: Number, default: 0 }, // judged submissions
+    runs: { type: Number, default: 0 }, // sample-test runs (not counted as attempts)
     failedAttempts: { type: Number, default: 0 },
     failsBeforeSolve: { type: Number, default: null },
     retriedAfterFail: { type: Boolean, default: false },
