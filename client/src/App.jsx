@@ -12,6 +12,7 @@ const Landing = lazy(() => import('./pages/Landing.jsx'));
 const Login = lazy(() => import('./pages/auth/Login.jsx'));
 const Signup = lazy(() => import('./pages/auth/Signup.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
+const Practice = lazy(() => import('./pages/Practice.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const router = createBrowserRouter([
@@ -44,6 +45,7 @@ const router = createBrowserRouter([
           </RequireAuth>
         ),
       },
+      { path: 'practice', element: <Practice /> },
       { path: '*', element: <NotFound /> },
     ],
   },

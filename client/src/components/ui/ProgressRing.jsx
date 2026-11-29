@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { useId } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { useId, useRef } from 'react';
 
 /** Animated circular progress ring with a gradient stroke. */
 export function ProgressRing({
@@ -54,11 +54,14 @@ export function ProgressRing({
   );
 }
 
-/** Thin horizontal progress bar with gradient fill. */
+/** Thin horizontal progress bar with gradient fill; fills up when scrolled into view. */
 export function ProgressBar({ value = 0, max = 100, className, barClassName, label, height = 8 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -40px 0px' });
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   return (
     <div
+      ref={ref}
       className={`w-full overflow-hidden rounded-full bg-surface-2 ${className || ''}`}
       style={{ height }}
       role="progressbar"
@@ -69,9 +72,8 @@ export function ProgressBar({ value = 0, max = 100, className, barClassName, lab
     >
       <motion.div
         className={`h-full rounded-full bg-gradient-brand ${barClassName || ''}`}
-        initial={{ width: 0 }}
-        whileInView={{ width: `${pct}%` }}
-        viewport={{ once: true }}
+        style={{ width: 0 }}
+        animate={{ width: inView ? `${pct}%` : 0 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       />
     </div>
