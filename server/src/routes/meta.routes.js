@@ -1,0 +1,36 @@
+import { Router } from 'express';
+import { env } from '../config/env.js';
+import {
+  APTITUDE_TOPICS,
+  BADGES,
+  COMMUNITY_TAGS,
+  COMPANIES,
+  DIFFICULTIES,
+  DSA_TOPICS,
+  LANGUAGES,
+  LEVELS,
+} from '../utils/constants.js';
+
+const router = Router();
+
+router.get('/', (req, res) => {
+  const ai = req.app.locals.ai;
+  const judge = req.app.locals.judge;
+  res.json({
+    topics: DSA_TOPICS,
+    aptitudeTopics: APTITUDE_TOPICS,
+    companies: COMPANIES,
+    difficulties: DIFFICULTIES,
+    languages: LANGUAGES,
+    badges: BADGES,
+    levels: LEVELS,
+    communityTags: COMMUNITY_TAGS,
+    features: {
+      googleClientId: env.GOOGLE_CLIENT_ID || null,
+      ai: { provider: ai?.name || 'offline', live: Boolean(ai?.live) },
+      judge: { provider: judge?.name || 'none' },
+    },
+  });
+});
+
+export default router;

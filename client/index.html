@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Retryout · Fail. Retry. Crack it.</title>
+    <meta
+      name="description"
+      content="Retryout is a placement-prep platform for engineering students: DSA coding, quantitative aptitude, a community and an AI tutor, all built around one idea. Fail. Retry. Crack it."
+    />
+    <meta name="theme-color" content="#0B0F19" />
+    <meta property="og:title" content="Retryout · Fail. Retry. Crack it." />
+    <meta property="og:description" content="Placement prep where every failed attempt makes you stronger." />
+    <meta property="og:image" content="/icon-512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // Apply the saved theme before first paint (dark is the default).
+      (function () {
+        try {
+          var saved = localStorage.getItem('retryout-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Retryout needs JavaScript enabled to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
