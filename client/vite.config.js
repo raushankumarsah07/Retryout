@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   // In development the React app calls /api on its own origin and Vite forwards
   // it to the Express server, so the auth cookie stays first-party.
-  const apiTarget = env.VITE_DEV_API_TARGET || 'http://localhost:5000';
+  const apiTarget = env.VITE_DEV_API_TARGET || 'http://localhost:5050';
   const proxy = { '/api': { target: apiTarget, changeOrigin: true } };
 
   return {

@@ -10,7 +10,7 @@ const optionalString = z
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.coerce.number().int().positive().default(5000),
+  PORT: z.coerce.number().int().positive().default(5050),
 
   MONGODB_URI: z.string().trim().min(1).default('mongodb://127.0.0.1:27017/retryout'),
   MONGODB_URI_TEST: z.string().trim().min(1).default('mongodb://127.0.0.1:27017/retryout_test'),

@@ -1,0 +1,19 @@
+{
+  "name": "retryout",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Retryout: placement prep built on retry culture. Fail. Retry. Crack it.",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "verify:problems": "npm --prefix server run verify:problems"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
