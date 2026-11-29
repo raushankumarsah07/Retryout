@@ -51,7 +51,7 @@ Use a string builder (\`StringBuilder\`, a list joined at the end, or appending 
 
 **Complexity:** \`O(n)\` time and \`O(n)\` extra space for the result.
 
-**Retry tip:** the common mistake is turning the count into a single character (like \`'0' + count\`), which breaks as soon as a run reaches 10. Test \`"ttttttttttw"\` (ten \`t\` letters, then \`w\`): the answer is \`"t10w"\`.
+**Retry tip:** the common mistake is converting the count into a single digit character, which breaks as soon as a run reaches 10. Test \`"ttttttttttw"\` (ten \`t\` letters, then \`w\`): the answer is \`"t10w"\`.
 `,
   solutionCode: {
     cpp: `

@@ -37,7 +37,7 @@ Given the string \`s\` that he wrote down, return:
     },
   ],
   hints: [
-    'Compare characters from both ends with two pointers. At the first mismatch, one of those two characters has to be the extra one.',
+    'Compare characters from both ends with two pointers. Everything outside the first mismatch already matches, so the deleted character has to repair that mismatch.',
     'If the first mismatch is at positions `l` and `r`, deleting `s[l]` works exactly when `s[l+1..r]` is a palindrome, and deleting `s[r]` works exactly when `s[l..r-1]` is one. Each check is a single linear scan.',
     'Deleting any letter of a block of equal neighbouring letters produces the same string. If deleting `s[l]` works, step left while the previous letter equals `s[l]`: the start of that block is the smallest valid index.',
   ],
@@ -47,10 +47,10 @@ Given the string \`s\` that he wrote down, return:
 1. Move \`l\` from the left and \`r\` from the right while \`s[l] == s[r]\`. If they meet or cross, \`s\` is a palindrome: return \`-1\`.
 2. At the first mismatch, deleting anything strictly between \`l\` and \`r\` still leaves \`s[l]\` facing \`s[r]\`, so the extra letter is \`s[l]\`, \`s[r]\`, or a copy of one of them in the same block of equal letters. Check whether \`s[l+1..r]\` is a palindrome (delete \`l\`) and whether \`s[l..r-1]\` is one (delete \`r\`).
 3. Prefer deleting \`l\`, the smaller index. Every letter of the block of equal letters that ends at \`l\` gives the same string, so step left while \`s[l-1] == s[l]\` and return the start of that block.
-4. Otherwise, if deleting \`r\` works, return \`r\`. Its left neighbour equals \`s[l]\` (the remaining middle part is a palindrome), which differs from \`s[r]\`, so no earlier index gives the same string.
+4. Otherwise, if deleting \`r\` works, return \`r\`. It is the first letter of its block: its left neighbour equals \`s[l]\` (because \`s[l..r-1]\` is a palindrome), and \`s[l]\` differs from \`s[r]\`.
 5. If neither deletion works, return \`-2\`.
 
-**Complexity:** \`O(n)\` time and \`O(1)\` extra space.
+**Complexity:** \`O(n)\` time and \`O(1)\` extra space (the Python solution compares slices for brevity, which uses \`O(n)\` temporary space).
 
 **Retry tip:** the common mistake is returning the mismatch position \`l\` itself. Test \`"aaba"\`: deleting index 1 works, but deleting index 0 produces the same \`"aba"\`, so the answer is \`0\`.
 `,

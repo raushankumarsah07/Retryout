@@ -29,9 +29,10 @@ Given the \`head\` of the chain, reverse that stretch and return the head of the
       explanation: 'There is only one failed attempt, so the chain is returned unchanged.',
     },
     {
-      args: [[-5, 0, -3]],
-      output: [-3, 0, -5],
-      explanation: 'Zero is not a failure. The stretch runs from the first node to the last one, so the whole chain is reversed and the head changes.',
+      args: [[-5, 0, -3, 0]],
+      output: [-3, 0, -5, 0],
+      explanation:
+        'Zero is not a failure, so the stretch is [-5, 0, -3] and the final 0 stays in place. The stretch starts at the head, so the returned head is now -3.',
     },
   ],
   hints: [
@@ -187,11 +188,11 @@ var reverseFailedStretch = function (head) {
     return [
       { label: 'Empty chain', args: [[]] },
       { label: 'Single failed attempt', args: [[-3]] },
-      { label: 'No failures at all', args: [[4, 0, 9, 0, 2]] },
+      { label: 'No failures at all', args: [[4, 0, 9, 3, 0, 2]] },
       { label: 'Exactly one failure', args: [[8, 1, -6, 2, 9]] },
       { label: 'Two neighbouring failures', args: [[4, -1, -2, 5]] },
       { label: 'Trap: stretch starts at the head', args: [[-1, 2, -3, 4]] },
-      { label: 'Trap: zero is not a failure', args: [[0, -2, 0, 0, 7, -9, 0]] },
+      { label: 'Trap: zero is not a failure', args: [[0, -2, 6, 0, -9, 3, 0, 5]] },
       { label: 'Failures at both ends', args: [[-8, 1, 2, 3, -7]] },
       { label: 'Every attempt failed', args: [kit.array(400, -10000, -1)] },
       { label: 'Extreme scores', args: [[10000, -10000, 10000, -1, -10000, 10000]] },

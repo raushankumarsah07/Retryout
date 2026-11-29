@@ -162,7 +162,7 @@ var climbWays = function (n, broken) {
       { label: 'Top rung broken', args: [12, kit.shuffle([12, 5])] },
       { label: 'First rung broken', args: [15, [1]] },
       { label: 'Two broken rungs in a row', args: [40, kit.shuffle([31, 9, 22, 23])] },
-      { label: 'Every even rung broken', args: [70, kit.shuffle(range(1, 34).map((k) => 2 * k))] },
+      { label: 'Every even rung broken', args: [69, kit.shuffle(range(1, 34).map((k) => 2 * k))] },
       { label: 'Answer just fits in 32 bits', args: [45, []] },
       { label: 'Trap: answer exceeds 32 bits', args: [46, []] },
       { label: 'Tallest ladder, nothing broken', args: [70, []] },
