@@ -16,6 +16,8 @@ const aptitudeQuestionSchema = new Schema(
     timeLimit: { type: Number, default: 60 }, // seconds
     companyTags: { type: [String], default: [] },
     order: { type: Number, default: 0 },
+    // Stable identity for seeded questions so `npm run seed` can update them in place.
+    seedKey: { type: String, unique: true, sparse: true },
     stats: {
       attempts: { type: Number, default: 0 },
       correct: { type: Number, default: 0 },
@@ -23,6 +25,8 @@ const aptitudeQuestionSchema = new Schema(
   },
   { timestamps: true },
 );
+
+aptitudeQuestionSchema.index({ topic: 1, difficulty: 1, order: 1 });
 
 export const AptitudeQuestion =
   mongoose.models.AptitudeQuestion || mongoose.model('AptitudeQuestion', aptitudeQuestionSchema);
