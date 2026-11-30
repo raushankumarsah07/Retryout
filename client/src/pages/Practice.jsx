@@ -171,7 +171,7 @@ export default function Practice() {
         <TrackSwitcher className="self-start lg:self-auto" />
       </header>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           <DailyChallengeCard daily={daily.data?.daily} loading={daily.loading && !daily.data} />
 

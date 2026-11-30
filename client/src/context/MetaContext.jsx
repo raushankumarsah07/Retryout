@@ -25,6 +25,8 @@ const FALLBACK = {
   badges: [],
   levels: [],
   communityTags: [],
+  xpRules: null,
+  resilienceRules: null,
   features: { googleClientId: null, ai: { provider: 'offline', live: false }, judge: { provider: 'judge0-ce' } },
 };
 

@@ -5,6 +5,8 @@
 //   npm run verify:problems                     -> local toolchains (g++, javac, python3, node)
 //   npm run verify:problems -- --judge0         -> the configured Judge0 (uses your quota!)
 //   npm run verify:problems -- --only slug-a,slug-b --langs cpp,python --starters
+//   npm run verify:problems -- --community      -> the solutions shared in the seeded community
+import { COMMUNITY_SOLUTIONS } from '../src/seed/communityContent.js';
 import { loadProblemModules, buildProblem } from '../src/seed/problemCatalog.js';
 import { runTests } from '../src/services/judge/runner.js';
 import { createLocalJudge } from './lib/local-judge.js';
@@ -18,8 +20,12 @@ const option = (name) => {
 
 const useJudge0 = flag('judge0');
 const checkStarters = flag('starters');
+const checkCommunity = flag('community');
 const only = option('only');
 const langs = option('langs') ?? ['cpp', 'java', 'python', 'javascript'];
+
+const communityBySlug = new Map();
+for (const s of COMMUNITY_SOLUTIONS) communityBySlug.set(s.problem, [...(communityBySlug.get(s.problem) || []), s]);
 
 const color = (c, s) => (process.stdout.isTTY ? `\x1b[${c}m${s}\x1b[0m` : s);
 const green = (s) => color(32, s);
@@ -34,10 +40,11 @@ async function main() {
     console.log(`Running on ${judge.name}. Each problem x language uses one submission.\n`);
   } else {
     judge = createLocalJudge();
-    console.log('Running official solutions locally (dev check only; the app itself runs code on Judge0).\n');
+    const what = checkCommunity ? 'community solutions' : 'official solutions';
+    console.log(`Running ${what} locally (dev check only; the app itself runs code on Judge0).\n`);
   }
 
-  const modules = await loadProblemModules(only);
+  const modules = await loadProblemModules(only ?? (checkCommunity ? [...communityBySlug.keys()] : null));
   if (!modules.length) {
     console.log('No problems matched.');
     return;
@@ -58,9 +65,15 @@ async function main() {
     }
     const hiddenCount = problem.testCases.filter((t) => t.isHidden).length;
     const jobs = [];
-    for (const language of langs) {
-      jobs.push({ language, code: problem.solutionCode[language], expect: ['Accepted'], kind: 'solution' });
-      if (checkStarters) jobs.push({ language, code: problem.starterCode[language], expect: ['Wrong Answer'], kind: 'starter' });
+    if (checkCommunity) {
+      for (const s of communityBySlug.get(problem.slug) || []) {
+        jobs.push({ language: s.language, code: s.code, expect: ['Accepted'], kind: 'community', label: `${s.language}(${s.author})` });
+      }
+    } else {
+      for (const language of langs) {
+        jobs.push({ language, code: problem.solutionCode[language], expect: ['Accepted'], kind: 'solution' });
+        if (checkStarters) jobs.push({ language, code: problem.starterCode[language], expect: ['Wrong Answer'], kind: 'starter' });
+      }
     }
 
     const runJob = async (job) => {
@@ -92,7 +105,7 @@ async function main() {
     let stdinBytes = 0;
     let outputBytes = 0;
     for (const { job, r, err } of results) {
-      const tag = job.kind === 'starter' ? `${job.language}(starter)` : job.language;
+      const tag = job.label || (job.kind === 'starter' ? `${job.language}(starter)` : job.language);
       if (err) {
         problemOk = false;
         parts.push(red(`${tag}: ${err.message}`));

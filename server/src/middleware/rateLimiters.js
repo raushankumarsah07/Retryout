@@ -3,10 +3,11 @@ import { env } from '../config/env.js';
 
 const userOrIpKey = (req) => (req.user ? `user:${req.user._id}` : ipKeyGenerator(req.ip));
 
-function limiter({ windowMs, limit, message, byUser = false }) {
+function limiter({ windowMs, limit, message, byUser = false, skipFailedRequests = false }) {
   return rateLimit({
     windowMs,
     limit,
+    skipFailedRequests,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     keyGenerator: byUser ? userOrIpKey : undefined,
@@ -59,4 +60,19 @@ export const chatLimiter = limiter({
   limit: env.RATE_LIMIT_CHAT_PER_10_MIN,
   byUser: true,
   message: 'Retry Buddy needs a short break. Try again in a few minutes.',
+});
+
+export const postLimiter = limiter({
+  windowMs: 60 * 1000,
+  limit: env.isTest ? 10000 : 8,
+  byUser: true,
+  skipFailedRequests: true, // a rejected post (validation error, locked thread) does not use up a slot
+  message: 'You are posting very fast. Take a breath and post again in a minute.',
+});
+
+export const voteLimiter = limiter({
+  windowMs: 60 * 1000,
+  limit: env.isTest ? 10000 : 90,
+  byUser: true,
+  message: 'Easy on the votes! Try again in a minute.',
 });

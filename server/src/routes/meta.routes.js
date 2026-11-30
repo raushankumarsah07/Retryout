@@ -9,6 +9,8 @@ import {
   DSA_TOPICS,
   LANGUAGES,
   LEVELS,
+  RESILIENCE_RULES,
+  XP_RULES,
 } from '../utils/constants.js';
 
 const router = Router();
@@ -25,6 +27,8 @@ router.get('/', (req, res) => {
     badges: BADGES,
     levels: LEVELS,
     communityTags: COMMUNITY_TAGS,
+    xpRules: XP_RULES,
+    resilienceRules: RESILIENCE_RULES,
     features: {
       googleClientId: env.GOOGLE_CLIENT_ID || null,
       ai: { provider: ai?.name || 'offline', live: Boolean(ai?.live) },

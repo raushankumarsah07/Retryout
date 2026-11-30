@@ -299,7 +299,7 @@ function RecentTests({ tests }) {
 
 function HubSkeleton() {
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]" aria-hidden="true">
+    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]" aria-hidden="true">
       <div className="space-y-6">
         <div className="grid gap-4 md:grid-cols-2">
           <Skeleton className="h-72 rounded-2xl" />
@@ -376,7 +376,7 @@ export default function Aptitude() {
           }
         />
       ) : data ? (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-8">
             <div className="grid gap-4 md:grid-cols-2">
               <ModeCard

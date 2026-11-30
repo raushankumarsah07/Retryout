@@ -17,10 +17,14 @@ const commentSchema = new Schema(
     language: { type: String, enum: [...LANGUAGE_IDS, ''], default: '' },
     attempts: { type: Number, default: null }, // retry stories: attempts it took
     isRetryStory: { type: Boolean, default: false },
+    // Retry stories: true when the attempt count matches the author's real solve history.
+    verified: { type: Boolean, default: false },
+    depth: { type: Number, default: 0 }, // 0 = top-level post, 1 = reply, 2 = reply to a reply...
+    // Root posts: total replies in the thread. Replies: number of direct replies.
+    replyCount: { type: Number, default: 0 },
     upvotes: [{ type: Schema.Types.ObjectId, ref: 'User' }],
     downvotes: [{ type: Schema.Types.ObjectId, ref: 'User' }],
     score: { type: Number, default: 0 },
-    replyCount: { type: Number, default: 0 },
     isEdited: { type: Boolean, default: false },
     isDeleted: { type: Boolean, default: false },
   },

@@ -1,5 +1,7 @@
 import aptitudeRoutes from './aptitude.routes.js';
 import authRoutes from './auth.routes.js';
+import commentRoutes from './comment.routes.js';
+import leaderboardRoutes from './leaderboard.routes.js';
 import metaRoutes from './meta.routes.js';
 import problemRoutes from './problem.routes.js';
 import statsRoutes from './stats.routes.js';
@@ -14,4 +16,6 @@ export function mountRoutes(app) {
   app.use('/api/problems', problemRoutes);
   app.use('/api/submissions', submissionRoutes);
   app.use('/api/aptitude', aptitudeRoutes);
+  app.use('/api/comments', commentRoutes);
+  app.use('/api/leaderboard', leaderboardRoutes);
 }

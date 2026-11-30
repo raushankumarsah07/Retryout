@@ -12,8 +12,8 @@ export function ThemeToggle({ className }) {
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={dark ? 'Light mode' : 'Dark mode'}
+      aria-label="Dark mode"
+      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={toggleTheme}
       className={cn(
         'relative flex h-8 w-[58px] shrink-0 items-center rounded-full border border-line p-1 transition-colors',

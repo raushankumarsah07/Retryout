@@ -114,6 +114,9 @@ export const BADGE_MAP = Object.fromEntries(BADGES.map((b) => [b.id, b]));
 
 export const COMMENT_KINDS = ['discussion', 'solution', 'story', 'thread'];
 
+// The editorial and community solutions unlock after this many judged submissions (or a solve).
+export const SOLUTION_UNLOCK_ATTEMPTS = 3;
+
 export const COMMUNITY_TAGS = [
   'dsa',
   'aptitude',

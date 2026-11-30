@@ -332,7 +332,7 @@ function TestRunner({ test, offset, onFinished, onReload }) {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={current.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
@@ -545,7 +545,7 @@ function LoadingView() {
           <Skeleton className="h-3 w-72 max-w-full" />
         </div>
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Skeleton className="h-80 rounded-2xl" />
         <Skeleton className="h-56 rounded-2xl" />
       </div>

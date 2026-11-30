@@ -17,6 +17,9 @@ const ProblemPage = lazy(() => import('./pages/ProblemPage.jsx'));
 const Aptitude = lazy(() => import('./pages/Aptitude.jsx'));
 const AptitudePractice = lazy(() => import('./pages/AptitudePractice.jsx'));
 const AptitudeTest = lazy(() => import('./pages/AptitudeTest.jsx'));
+const Community = lazy(() => import('./pages/Community.jsx'));
+const CommunityPost = lazy(() => import('./pages/CommunityPost.jsx'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const router = createBrowserRouter([
@@ -61,6 +64,9 @@ const router = createBrowserRouter([
           </RequireAuth>
         ),
       },
+      { path: 'community', element: <Community /> },
+      { path: 'community/:id', element: <CommunityPost /> },
+      { path: 'leaderboard', element: <Leaderboard /> },
       { path: '*', element: <NotFound /> },
     ],
   },

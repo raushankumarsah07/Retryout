@@ -200,7 +200,7 @@ function TimerCard({ timerOn, onToggle }) {
 
 function PracticeSkeleton() {
   return (
-    <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-hidden="true">
+    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-hidden="true">
       <div className="space-y-4">
         <Skeleton className="h-5 w-48" />
         <Skeleton className="h-80 rounded-2xl" />
@@ -525,7 +525,7 @@ export default function AptitudePractice() {
           }
         />
       ) : data ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
               <p className="text-muted">

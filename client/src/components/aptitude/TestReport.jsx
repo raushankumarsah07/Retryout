@@ -289,7 +289,7 @@ export function TestReport({ report, extra = {}, onNewTest, onAskBuddy }) {
     <div className="space-y-6">
       <ScoreHero report={report} extra={extra} />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="card p-4 sm:p-6" aria-labelledby="topic-analysis">
           <h2 id="topic-analysis" className="flex items-center gap-2 font-display text-xl font-semibold">
             <Target size={20} className="text-cyan" aria-hidden="true" /> Per-topic analysis

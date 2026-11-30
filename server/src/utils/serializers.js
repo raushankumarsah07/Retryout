@@ -68,5 +68,6 @@ export function serializeAuthor(user) {
     avatar: user.avatar || '',
     college: user.college || '',
     level: levelInfo(user.xp || 0).level,
+    isAdmin: user.role === 'admin',
   };
 }

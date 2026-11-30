@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { CommunitySolutions } from '../components/community/CommunitySolutions.jsx';
 import { ProblemDiscussion } from '../components/community/ProblemDiscussion.jsx';
 import { CodeEditor } from '../components/coding/CodeEditor.jsx';
 import { ConsolePanel } from '../components/coding/ConsolePanel.jsx';
@@ -142,7 +143,12 @@ export default function ProblemPage() {
 
   const [problem, setProblem] = useState(null);
   const [progress, setProgress] = useState(null);
-  const [leftTab, setLeftTab] = useState('description');
+  const [searchParams] = useSearchParams();
+  const requestedTab = LEFT_TABS.some((tab) => tab.id === searchParams.get('tab')) ? searchParams.get('tab') : null;
+  const [leftTab, setLeftTab] = useState(requestedTab || 'description');
+  useEffect(() => {
+    if (requestedTab) setLeftTab(requestedTab);
+  }, [requestedTab, slug]);
   const [language, setLanguage] = useState('python');
   const [code, setCode] = useState('');
   const [saveState, setSaveState] = useState('idle');
@@ -548,6 +554,23 @@ export default function ProblemPage() {
     () => languages.filter((l) => problem?.starterCode?.[l.id]).map((l) => ({ value: l.id, label: l.label })),
     [languages, problem],
   );
+  const community = problem?.community;
+  const leftTabs = useMemo(
+    () =>
+      LEFT_TABS.map((tab) => {
+        if (tab.id === 'solutions' && community?.solutions) return { ...tab, count: community.solutions };
+        if (tab.id === 'discussion' && community?.discussions) return { ...tab, count: community.discussions };
+        return tab;
+      }),
+    [community],
+  );
+  const bumpCommunity = useCallback(
+    (field, delta) =>
+      setProblem((cur) =>
+        cur ? { ...cur, community: { ...cur.community, [field]: Math.max(0, (cur.community?.[field] || 0) + delta) } } : cur,
+      ),
+    [],
+  );
   const monacoLanguage = languages.find((l) => l.id === language)?.monaco || language;
   const attempt = (progress?.attempts || 0) + 1;
 
@@ -584,8 +607,19 @@ export default function ProblemPage() {
         {leftTab === 'hints' && (
           <HintsTab slug={problem.slug} hints={problem.hints} onAskBuddy={() => askBuddy('Give me a hint', 'hint')} />
         )}
-        {leftTab === 'solutions' && <SolutionsTab problem={problem} progress={progress} isAuthed={isAuthed} onGoToEditor={focusEditor} />}
-        {leftTab === 'discussion' && <ProblemDiscussion problem={problem} />}
+        {leftTab === 'solutions' && (
+          <SolutionsTab problem={problem} progress={progress} isAuthed={isAuthed} onGoToEditor={focusEditor}>
+            <CommunitySolutions
+              key={String(Boolean(problem.solutionUnlocked))}
+              problem={problem}
+              progress={progress}
+              code={code}
+              language={language}
+              onCountDelta={(d) => bumpCommunity('solutions', d)}
+            />
+          </SolutionsTab>
+        )}
+        {leftTab === 'discussion' && <ProblemDiscussion problem={problem} onCountDelta={(d) => bumpCommunity('discussions', d)} />}
         {leftTab === 'submissions' && (
           <SubmissionsTab slug={problem.slug} isAuthed={isAuthed} refreshKey={submissionsKey} onLoadCode={loadCode} />
         )}
@@ -719,7 +753,7 @@ export default function ProblemPage() {
         <div className="sticky top-16 z-20 border-b border-line bg-bg/85 backdrop-blur-xl">{header}</div>
         <section className="mx-2 mt-2 overflow-hidden rounded-2xl border border-line bg-surface/70">
           <div className="border-b border-line p-1.5">
-            <Tabs tabs={LEFT_TABS} value={leftTab} onChange={setLeftTab} size="sm" ariaLabel="Problem tabs" />
+            <Tabs tabs={leftTabs} value={leftTab} onChange={setLeftTab} size="sm" ariaLabel="Problem tabs" />
           </div>
           <div className="max-h-[70vh] overflow-y-auto p-4">{leftContent}</div>
         </section>
@@ -748,7 +782,7 @@ export default function ProblemPage() {
           aria-label="Problem"
         >
           <div className="shrink-0 border-b border-line p-1.5">
-            <Tabs tabs={LEFT_TABS} value={leftTab} onChange={setLeftTab} size="sm" ariaLabel="Problem tabs" />
+            <Tabs tabs={leftTabs} value={leftTab} onChange={setLeftTab} size="sm" ariaLabel="Problem tabs" />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-5">{leftContent}</div>
         </section>

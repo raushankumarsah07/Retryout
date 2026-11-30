@@ -19,6 +19,7 @@ import { ProblemProgress } from '../models/ProblemProgress.js';
 import { Submission } from '../models/Submission.js';
 import { User } from '../models/User.js';
 import { createDemoUsers, demoEmails, ensureAdmin } from './accounts.js';
+import { seedCommunity } from './community.js';
 import { seedAptitude, seedProblems } from './content.js';
 import { simulateDemoActivity } from './demoActivity.js';
 import { recomputeContentStats } from './stats.js';
@@ -50,7 +51,7 @@ export async function removeDemoUsers() {
       },
     },
     { $set: { score: { $subtract: [{ $size: '$upvotes' }, { $size: '$downvotes' }] } } },
-  ]);
+  ], { updatePipeline: true });
   await User.deleteMany({ _id: { $in: ids } });
   return ids.length;
 }
@@ -66,6 +67,9 @@ async function main() {
   const dbName = mongoose.connection.name;
   log(`\n[seed] Connected to database "${dbName}"`);
 
+  // Let the automatic index builds finish before a wipe, then rebuild explicitly:
+  // Model.init() only runs once per process, so it would not notice the dropped database.
+  await Promise.all(MODELS.map((m) => m.init()));
   if (fresh) {
     if (env.isProd && !args.has('--yes')) {
       throw new Error('Refusing to wipe a production database without --yes.');
@@ -73,7 +77,7 @@ async function main() {
     await mongoose.connection.dropDatabase();
     log(`[seed] --fresh: dropped database "${dbName}"`);
   }
-  await Promise.all(MODELS.map((m) => m.init()));
+  await Promise.all(MODELS.map((m) => m.createIndexes()));
 
   const problems = await seedProblems();
   log(`[seed] Problems: ${problems.total} (${problems.created} new, ${problems.updated} updated)`);
@@ -91,6 +95,7 @@ async function main() {
     const cast = await createDemoUsers();
     const summary = await simulateDemoActivity(cast, { log });
     log(`[seed] Demo users: ${cast.length} created${summary ? `, ${summary}` : ''}`);
+    log(`[seed] Community: ${await seedCommunity(cast)}`);
     log(`[seed] Demo login: ${env.DEMO_EMAIL} / ${env.DEMO_PASSWORD} (all demo students share this password)`);
   }
 

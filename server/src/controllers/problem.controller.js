@@ -3,14 +3,13 @@ import { z } from 'zod';
 import { Draft } from '../models/Draft.js';
 import { Problem } from '../models/Problem.js';
 import { ProblemProgress } from '../models/ProblemProgress.js';
+import { problemCommunityCounts } from '../services/community.js';
 import { getDailyProblem } from '../services/daily.js';
 import { idsByStatus, loadProblemStates } from '../services/progress.js';
 import { serializeProgress } from '../services/submissions.js';
-import { COMPANIES, DIFFICULTIES, DSA_TOPICS, XP_RULES } from '../utils/constants.js';
+import { COMPANIES, DIFFICULTIES, DSA_TOPICS, SOLUTION_UNLOCK_ATTEMPTS, XP_RULES } from '../utils/constants.js';
 import { msUntilNextDay } from '../utils/dates.js';
 import { notFound } from '../utils/httpError.js';
-
-export const SOLUTION_UNLOCK_ATTEMPTS = 3;
 
 const SORTS = {
   default: { order: 1, _id: 1 },
@@ -223,10 +222,11 @@ export async function getProblem(req, res) {
   const solved = Boolean(progress?.solvedAt);
   const unlocked = isAdmin || solved || attempts >= SOLUTION_UNLOCK_ATTEMPTS;
 
-  const [prev, next, dailyInfo] = await Promise.all([
+  const [prev, next, dailyInfo, community] = await Promise.all([
     Problem.findOne({ type: 'dsa', isPublished: true, order: { $lt: problem.order } }).sort({ order: -1 }).select('slug title').lean(),
     Problem.findOne({ type: 'dsa', isPublished: true, order: { $gt: problem.order } }).sort({ order: 1 }).select('slug title').lean(),
     getDailyProblem(),
+    problemCommunityCounts(problem._id),
   ]);
   const testCases = problem.testCases || [];
 
@@ -257,6 +257,7 @@ export async function getProblem(req, res) {
       solution: unlocked ? problem.solution : null,
       solutionCode: unlocked ? Object.fromEntries(Object.entries(problem.solutionCode || {})) : null,
       unlockAfterAttempts: SOLUTION_UNLOCK_ATTEMPTS,
+      community,
       prev: prev ? { slug: prev.slug, title: prev.title } : null,
       next: next ? { slug: next.slug, title: next.title } : null,
     },
