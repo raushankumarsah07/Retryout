@@ -20,6 +20,9 @@ const AptitudeTest = lazy(() => import('./pages/AptitudeTest.jsx'));
 const Community = lazy(() => import('./pages/Community.jsx'));
 const CommunityPost = lazy(() => import('./pages/CommunityPost.jsx'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
+const Profile = lazy(() => import('./pages/Profile.jsx'));
+const RetryQueue = lazy(() => import('./pages/RetryQueue.jsx'));
+const Admin = lazy(() => import('./pages/admin/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const router = createBrowserRouter([
@@ -67,6 +70,30 @@ const router = createBrowserRouter([
       { path: 'community', element: <Community /> },
       { path: 'community/:id', element: <CommunityPost /> },
       { path: 'leaderboard', element: <Leaderboard /> },
+      {
+        path: 'profile',
+        element: (
+          <RequireAuth>
+            <Profile />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'retry-queue',
+        element: (
+          <RequireAuth>
+            <RetryQueue />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'admin',
+        element: (
+          <RequireAuth>
+            <Admin />
+          </RequireAuth>
+        ),
+      },
       { path: '*', element: <NotFound /> },
     ],
   },

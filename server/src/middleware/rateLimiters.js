@@ -57,7 +57,7 @@ export const testLimiter = limiter({
 
 export const chatLimiter = limiter({
   windowMs: 10 * 60 * 1000,
-  limit: env.RATE_LIMIT_CHAT_PER_10_MIN,
+  limit: env.isTest ? 10000 : env.RATE_LIMIT_CHAT_PER_10_MIN,
   byUser: true,
   message: 'Retry Buddy needs a short break. Try again in a few minutes.',
 });

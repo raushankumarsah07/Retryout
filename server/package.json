@@ -13,7 +13,7 @@
     "start": "node src/index.js",
     "seed": "node src/seed/index.js",
     "verify:problems": "node scripts/verify-problems.js",
-    "test": "node --test --test-concurrency=1 tests/"
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
