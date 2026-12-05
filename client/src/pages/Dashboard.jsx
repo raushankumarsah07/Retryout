@@ -359,7 +359,7 @@ export default function Dashboard() {
   const earnedBadges = user?.badges || [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6">
       <motion.header {...fadeUp} className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="flex items-center gap-2 text-[13px] font-medium text-muted">

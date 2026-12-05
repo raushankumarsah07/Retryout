@@ -195,7 +195,7 @@ export default function Landing() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="how-title">
+      <section className="mx-auto max-w-none px-4 py-14 sm:px-6" aria-labelledby="how-title">
         <h2 id="how-title" className="section-title text-center">
           How <span className="text-gradient">retry culture</span> works
         </h2>
@@ -219,7 +219,7 @@ export default function Landing() {
       </section>
 
       {/* Features */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="features-title">
+      <section className="mx-auto max-w-none px-4 py-14 sm:px-6" aria-labelledby="features-title">
         <h2 id="features-title" className="section-title text-center">
           Everything a <span className="text-gradient">retry-first</span> prep needs
         </h2>
@@ -251,7 +251,7 @@ export default function Landing() {
       </section>
 
       {/* Retry culture banner */}
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <section className="mx-auto max-w-none px-4 pb-20 sm:px-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}

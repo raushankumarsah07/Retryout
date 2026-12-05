@@ -170,7 +170,7 @@ export function Navbar() {
         scrolled || mobileOpen ? 'glass border-line' : 'border-transparent bg-transparent',
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6" aria-label="Main navigation">
+      <nav className="mx-auto flex h-16 max-w-none items-center gap-2 px-4 sm:px-6" aria-label="Main navigation">
         <Logo to={isAuthed ? '/dashboard' : '/'} />
 
         <ul className="ml-6 hidden items-center gap-0.5 lg:flex">

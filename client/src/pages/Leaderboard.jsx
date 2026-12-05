@@ -596,7 +596,7 @@ export default function Leaderboard() {
   const showSkeleton = !current && (loading || status === 'loading');
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6 lg:py-10">
       <Header period={period} scope={scope} update={update} since={data?.since} />
 
       <div className="mt-8">

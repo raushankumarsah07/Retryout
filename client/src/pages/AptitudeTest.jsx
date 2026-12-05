@@ -308,7 +308,7 @@ function TestRunner({ test, offset, onFinished, onReload }) {
   const topicsLabel = test.topics?.length ? test.topics.join(', ') : 'All topics';
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
+    <div className="mx-auto w-full max-w-none px-4 pb-10 sm:px-6">
       <div className="glass sticky top-[4.5rem] z-30 mt-4 rounded-2xl px-3 py-2.5 shadow-[var(--ro-shadow)] sm:px-5 sm:py-3">
         <div className="flex items-center gap-3 sm:gap-5">
           <CountdownRing total={test.durationSec} remaining={Math.max(0, remaining)} size={60} stroke={5} paused={submitting} label={`${formatDuration(Math.max(0, remaining))} left in the test`} />
@@ -515,7 +515,7 @@ function ReportView({ report, extra }) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6 lg:py-10">
       <header className="mb-6">
         <Link to="/aptitude" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-fg">
           <ArrowLeft size={15} aria-hidden="true" /> Quant Aptitude
@@ -537,7 +537,7 @@ function ReportView({ report, extra }) {
 
 function LoadingView() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6" aria-busy="true" aria-label="Loading test">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6" aria-busy="true" aria-label="Loading test">
       <div className="flex items-center gap-4">
         <Skeleton className="h-16 w-16 rounded-full" />
         <div className="flex-1 space-y-2">

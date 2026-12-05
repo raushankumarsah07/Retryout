@@ -156,7 +156,7 @@ export default function Practice() {
   const toggle = (key, value) => update({ [key]: filters[key] === value ? '' : value });
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6 lg:py-10">
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-fg">Practice Library</p>

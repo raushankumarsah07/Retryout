@@ -359,7 +359,7 @@ export default function Admin() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6">
       <motion.header initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-fg">Content studio</p>
         <h1 className="section-title mt-2">

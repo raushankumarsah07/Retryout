@@ -345,7 +345,7 @@ export default function Aptitude() {
   const weakest = data?.byTopic?.filter((t) => t.accuracy != null).sort((a, b) => a.accuracy - b.accuracy)[0];
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6 lg:py-10">
       <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-fg">Quant Aptitude</p>

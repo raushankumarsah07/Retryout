@@ -67,7 +67,7 @@ function AttemptTicker() {
 /** Split layout used by the login and signup pages. */
 export function AuthShell({ title, subtitle, children }) {
   return (
-    <div className="mx-auto grid min-h-[calc(100dvh-4rem)] grid-cols-1 max-w-6xl items-center gap-12 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_1fr]">
+    <div className="mx-auto grid min-h-[calc(100dvh-4rem)] grid-cols-1 max-w-none items-center gap-12 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_1fr]">
       <aside className="hidden flex-col items-start lg:flex">
         <div className="relative mb-8">
           <span className="absolute inset-0 animate-pulse rounded-full bg-primary/30 blur-2xl" aria-hidden="true" />

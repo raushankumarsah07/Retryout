@@ -41,7 +41,7 @@ function headingFor(post) {
 
 function Shell({ back, children }) {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+    <div className="mx-auto w-full max-w-none px-4 py-8 sm:px-6 lg:py-10">
       <Link to={back.to} className="inline-flex max-w-full items-center gap-1.5 rounded-lg text-sm font-medium text-muted transition hover:text-fg">
         <ArrowLeft size={15} className="shrink-0" aria-hidden="true" />
         <span className="truncate">Back to {back.label}</span>

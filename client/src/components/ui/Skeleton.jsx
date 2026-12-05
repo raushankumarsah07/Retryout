@@ -26,7 +26,7 @@ export function SkeletonCard({ className, lines = 3 }) {
 /** Full-page loading state that matches the app layout (no spinners). */
 export function PageSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6" role="status" aria-label="Loading">
+    <div className="mx-auto w-full max-w-none px-4 py-10 sm:px-6" role="status" aria-label="Loading">
       <Skeleton className="mb-3 h-9 w-64" />
       <Skeleton className="mb-8 h-4 w-96 max-w-full" />
       <div className="grid gap-5 md:grid-cols-3">

@@ -189,7 +189,7 @@ export default function Profile() {
   const totalSolved = (user.solvedCount || 0) + (user.aptitudeSolvedCount || 0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-none px-4 py-8 sm:px-6">
       {/* Header */}
       <motion.section
         initial={{ opacity: 0, y: 12 }}

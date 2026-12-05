@@ -34,7 +34,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-20 border-t border-line">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-none gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-muted">
@@ -60,7 +60,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-[13px] text-muted sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-none flex-col items-center justify-between gap-2 px-4 py-5 text-[13px] text-muted sm:flex-row sm:px-6">
           <p>© {year} Retryout. Fail. Retry. Crack it.</p>
           <p className="flex items-center gap-1.5">
             Built with <Heart size={13} className="text-danger" fill="currentColor" aria-label="love" /> for engineering students
