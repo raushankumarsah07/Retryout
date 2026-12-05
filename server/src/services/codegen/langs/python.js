@@ -70,7 +70,7 @@ function prelude(sig) {
     'import sys, math, heapq, bisect, itertools, functools, collections, string, re, random, operator',
     'from typing import *',
     'from collections import deque, defaultdict, Counter, OrderedDict',
-    'from functools import lru_cache, cache, reduce, cmp_to_key',
+    'from functools import lru_cache, reduce, cmp_to_key',
     'from heapq import heappush, heappop, heapify, heappushpop, heapreplace, nlargest, nsmallest',
     'from bisect import bisect, bisect_left, bisect_right, insort',
     'from itertools import accumulate, permutations, combinations, product, groupby, chain, zip_longest',
@@ -85,7 +85,7 @@ function prelude(sig) {
 function driver(sig) {
   const reads = sig.params.map((p, i) => `        _a${i} = ${READ[p.type]}`).join('\n');
   const args = sig.params.map((_, i) => `_a${i}`).join(', ');
-  const ret = JSON.stringify(sig.returnType);
+  const ret = `'${sig.returnType}'`;
   return `
 def _ro_main():
     import sys as _sys, time as _time, json as _json

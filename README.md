@@ -105,6 +105,11 @@ The public `ce.judge0.com` instance is free but occasionally goes down. You can 
 ```bash
 git clone https://github.com/judge0/judge0.git && cd judge0
 # set REDIS_PASSWORD and POSTGRES_PASSWORD in judge0.conf to random strings
+# on Apple Silicon also set (Rosetta needs the headroom):
+#   MEMORY_LIMIT=2097152
+#   MAX_MEMORY_LIMIT=4194304
+#   ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=true
+#   ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=true
 docker compose up -d        # API on http://localhost:2358
 ```
 
@@ -113,9 +118,12 @@ Then in `server/.env`:
 ```
 JUDGE_PROVIDER=judge0-custom
 JUDGE0_URL=http://localhost:2358
+# Judge0 CE language ids (they differ from the public instance defaults):
+JUDGE0_LANG_CPP=54
+JUDGE0_LANG_JAVA=62
+JUDGE0_LANG_PYTHON=71
+JUDGE0_LANG_JAVASCRIPT=63
 ```
-
-> On Apple Silicon, Judge0's sandboxed runner (isolate) does not work under Rosetta emulation — use the RapidAPI option or an Intel machine/CI for judging instead.
 
 ## 🗄 Database
 
