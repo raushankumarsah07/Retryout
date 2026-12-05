@@ -106,8 +106,8 @@ The public `ce.judge0.com` instance is free but occasionally goes down. You can 
 git clone https://github.com/judge0/judge0.git && cd judge0
 # set REDIS_PASSWORD and POSTGRES_PASSWORD in judge0.conf to random strings
 # on Apple Silicon also set (Rosetta needs the headroom):
-#   MEMORY_LIMIT=2097152
-#   MAX_MEMORY_LIMIT=4194304
+#   MEMORY_LIMIT=8388608
+#   MAX_MEMORY_LIMIT=16777216
 #   ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=true
 #   ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=true
 docker compose up -d        # API on http://localhost:2358
