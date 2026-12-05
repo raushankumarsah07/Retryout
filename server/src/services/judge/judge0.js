@@ -10,11 +10,13 @@ const FIELDS = 'token,stdout,stderr,compile_output,message,status,time,memory';
  * Minimal Judge0 CE client (public instance, RapidAPI or self-hosted).
  * All test cases of a Run/Submit go into ONE submission, so the free quotas last longer.
  */
-export function createJudge0Client({ baseUrl, headers = {}, requestTimeoutMs = 45_000, maxWaitMs = 60_000, pollEveryMs = 1_200 }) {
+export function createJudge0Client({ baseUrl, headers = {}, requestTimeoutMs = 45_000, maxWaitMs = 60_000, pollEveryMs = 1_200, retries = 2 }) {
   const root = baseUrl.replace(/\/$/, '');
   let waitSupported = true;
 
-  async function call(path, init = {}) {
+  const isDownPage = (body) => body && typeof body === 'object' && typeof body.raw === 'string' && /bad gateway|<html/i.test(body.raw);
+
+  async function call(path, init = {}, attempt = 0) {
     let res;
     try {
       res = await fetch(`${root}${path}`, {
@@ -24,6 +26,10 @@ export function createJudge0Client({ baseUrl, headers = {}, requestTimeoutMs = 4
       });
     } catch (err) {
       const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+      if (!timedOut && attempt < retries) {
+        await sleep(700 * (attempt + 1));
+        return call(path, init, attempt + 1);
+      }
       throw new HttpError(
         503,
         timedOut
@@ -38,11 +44,22 @@ export function createJudge0Client({ baseUrl, headers = {}, requestTimeoutMs = 4
     } catch {
       body = { raw: text };
     }
+    // The public Judge0 instance sometimes returns Cloudflare 5xx pages; retry before giving up.
+    if (res.status >= 500 && attempt < retries) {
+      await sleep(900 * (attempt + 1));
+      return call(path, init, attempt + 1);
+    }
     if (res.status === 429) {
       throw new HttpError(503, 'The code runner is busy (its free quota or rate limit was reached). Please wait a minute and retry.');
     }
     if (res.status === 401 || res.status === 403) {
       throw new HttpError(503, 'The code runner rejected our credentials. Check JUDGE0_* keys in server/.env.');
+    }
+    if (res.status >= 500 || isDownPage(body)) {
+      throw new HttpError(
+        503,
+        'The code runner service (ce.judge0.com) is temporarily down. This is on their side — please try again in a few minutes.',
+      );
     }
     return { status: res.status, body };
   }
