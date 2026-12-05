@@ -67,7 +67,7 @@ function LiveStats() {
     { icon: Trophy, label: 'Comebacks', value: data?.comebacks },
   ];
   return (
-    <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-5">
+    <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-5">
       {stats.map(({ icon: Icon, label, value }, i) => (
         <motion.div
           key={label}

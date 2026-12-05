@@ -37,7 +37,7 @@ export function AppLayout() {
         Skip to content
       </a>
       <Navbar />
-      <main id="main" className={cn('relative', !immersive && 'min-h-[calc(100dvh-4rem)]')}>
+      <main id="main" className={cn('relative pb-16 sm:pb-20', !immersive && 'min-h-[calc(100dvh-4rem)]')}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}

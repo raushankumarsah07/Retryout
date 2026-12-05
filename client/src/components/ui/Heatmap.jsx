@@ -52,8 +52,8 @@ export function Heatmap({ days = [], weeks = 26, className, showLegend = true })
   return (
     <div className={cn('overflow-x-auto pb-1', className)}>
       <div
-        className="grid gap-[3px]"
-        style={{ gridTemplateRows: 'repeat(7, 1fr)', gridTemplateColumns: `repeat(${weeks}, 1fr)`, gridAutoFlow: 'column' }}
+        className="grid w-max gap-[2px] sm:gap-[3px]"
+        style={{ gridTemplateRows: 'repeat(7, 1fr)', gridTemplateColumns: `repeat(${weeks}, auto)`, gridAutoFlow: 'column' }}
         role="img"
         aria-label="Activity heatmap for the last weeks"
       >
@@ -66,7 +66,7 @@ export function Heatmap({ days = [], weeks = 26, className, showLegend = true })
             <span
               key={cell.key}
               title={cell.future ? undefined : `${count} ${count === 1 ? 'activity' : 'activities'} on ${cell.key}`}
-              className={cn('aspect-square w-3 rounded-[3px] sm:w-3.5', !cell.future && count === 0 && 'ring-1 ring-inset ring-line')}
+              className={cn('aspect-square w-2.5 rounded-[2px] sm:w-3 sm:rounded-[3px] lg:w-3.5', !cell.future && count === 0 && 'ring-1 ring-inset ring-line')}
               style={style}
             />
           );
