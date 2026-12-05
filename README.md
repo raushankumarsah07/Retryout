@@ -32,6 +32,17 @@
 | **Admin Panel** | Role-based CRUD for DSA problems (signature, test cases, starter code per language) and aptitude questions. |
 | **Auth** | Email/password (JWT in httpOnly cookie + bcrypt) and optional Google login. Dark/light theme, ⌘K command palette, fully responsive. |
 
+## 🎨 Design
+
+Retryout is styled as a *developer-meets-playful* dark-first experience:
+
+- **Brand:** the supplied circular-R logo everywhere (navbar, favicon, auth pages, footer), "Retryout" wordmark in Space Grotesk with a purple→cyan gradient.
+- **Palette:** deep navy `#0B0F19`, glassmorphism cards (`backdrop-blur`, 1px borders), electric purple `#7C5CFF`, neon green `#00E5A8`, amber streaks, pink-red errors — all as CSS variables with a full light mode.
+- **Type:** Space Grotesk (headings), Inter (UI), JetBrains Mono (code/numbers).
+- **Motion:** Framer Motion page transitions, hover-lift cards, 3D-tilt feature cards, animated sun/moon theme switch, typing-effect hero ("Failed?" → "Retry." → tagline), floating code snippets that flip *Wrong Answer → Accepted*, animated counters, skeleton loaders, confetti bursts and shake-on-failure verdicts, a spinning Retry button.
+- **Signature moments:** the Retry Queue with 1/3/7-day spaced-repetition labels, Resilience Score ring, GitHub-style activity heatmap, Failure Insights chart, ⌘K command palette, and the Retry Buddy chat panel that streams responses with typing dots.
+- **Responsive + accessible:** mobile-first grids, stacked coding page on small screens, focus rings, aria labels, `prefers-reduced-motion` respected.
+
 ## 🛠 Tech stack
 
 - **Frontend:** React 19 + Vite, React Router 7, Tailwind CSS 4, Framer Motion, Monaco Editor, Recharts, react-hot-toast, canvas-confetti
@@ -78,14 +89,33 @@ Everything works locally with **zero API keys**. Add keys only for the features 
 
 | Feature | Where to get it | Env vars |
 |---|---|---|
-| **Judge0 via RapidAPI** (higher quotas) | [rapidapi.com](https://rapidapi.com) → Judge0 CE → subscribe (free Basic = 50 submissions/day) | `JUDGE_PROVIDER=judge0-rapidapi`, `JUDGE0_RAPIDAPI_KEY`, `JUDGE0_RAPIDAPI_HOST` |
-| **Self-hosted Judge0** | your own Judge0 server | `JUDGE_PROVIDER=judge0-custom`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN` |
+| **Judge0 via RapidAPI** (higher quotas) | [rapidapi.com](https://rapidapi.com) → Judge0 CE → pay-per-use (~$0.0017/run) | `JUDGE_PROVIDER=judge0-rapidapi`, `JUDGE0_RAPIDAPI_KEY`, `JUDGE0_RAPIDAPI_HOST` |
+| **Self-hosted Judge0** (free, unlimited) | your own Judge0 server or local Docker — see below | `JUDGE_PROVIDER=judge0-custom`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN` |
 | **Retry Buddy (Claude)** | [console.anthropic.com](https://console.anthropic.com) API key | `ANTHROPIC_API_KEY` |
 | **Retry Buddy (Gemini)** | [aistudio.google.com](https://aistudio.google.com) API key | `GEMINI_API_KEY` |
 | **Google login** | [console.cloud.google.com](https://console.cloud.google.com) → OAuth client (Web) → authorized origin = your client URL | `GOOGLE_CLIENT_ID` (button hides when empty) |
 | **MongoDB Atlas** | [mongodb.com/atlas](https://mongodb.com/atlas) free M0 cluster | `MONGODB_URI=mongodb+srv://user:pass@cluster…/retryout` |
 
 With no AI key, Retry Buddy still answers using a built-in offline hint engine.
+
+### Self-hosted Judge0 with Docker (free code judging)
+
+The public `ce.judge0.com` instance is free but occasionally goes down. You can run your own Judge0 CE locally — free and unlimited:
+
+```bash
+git clone https://github.com/judge0/judge0.git && cd judge0
+# set REDIS_PASSWORD and POSTGRES_PASSWORD in judge0.conf to random strings
+docker compose up -d        # API on http://localhost:2358
+```
+
+Then in `server/.env`:
+
+```
+JUDGE_PROVIDER=judge0-custom
+JUDGE0_URL=http://localhost:2358
+```
+
+> On Apple Silicon, Judge0's sandboxed runner (isolate) does not work under Rosetta emulation — use the RapidAPI option or an Intel machine/CI for judging instead.
 
 ## 🗄 Database
 
